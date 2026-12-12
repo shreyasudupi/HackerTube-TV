@@ -193,9 +193,7 @@ index e0f1298..62d086e 100644
  import android.os.Build.VERSION;
  
  import com.liskovsoft.mediaserviceinterfaces.MediaItemService;
-@@ -257,9 +259,11 @@ public class VideoLoaderController extends BasePlayerController {
- 
-         ServiceManager service = YouTubeServiceManager.instance();
+@@ -259,7 +261,9 @@ public class VideoLoaderController extends BasePlayerController {
          MediaItemService mediaItemManager = service.getMediaItemService();
 +        HtTiming.mark("requesting stream info from YouTube");
          mFormatInfoAction = mediaItemManager.getFormatInfoObserve(video.videoId)
@@ -214,9 +212,7 @@ index e0f1298..62d086e 100644
          getVideo().sync(formatInfo);
  
          // Fix stretched video for a couple milliseconds (before the onVideoSizeChanged gets called)
-@@ -299,6 +305,7 @@ public class VideoLoaderController extends BasePlayerController {
-             loadNextVideo(5_000);
-         } else if (acceptAdaptiveFormats(formatInfo) && formatInfo.containsDashFormats() && !preferSabrLive(formatInfo)) {
+@@ -301,4 +307,5 @@ public class VideoLoaderController extends BasePlayerController {
              Log.d(TAG, "Loading regular video in dash format...");
 +            HtTiming.mark("opening DASH stream");
  
